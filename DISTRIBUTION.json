@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "mod": "damage-numbers",
-  "status": "PUBLISHED",
-  "reason": "r48 approved for distribution. It removes Show other damage, adds a Spread setting (default 80%), and puts the settings on a Purple-lib Mod Options page with help in seven languages and a live preview: anchored in the world in quests, flat in the village, hidden while the page's help is open with Purple-lib r19 or later.",
+  "status": "DEVELOPMENT",
+  "reason": "Recomp: outline and Rise stretch edits wrote vertices at guest address 0 (null VtxBuffer.Data mirror), reported with a Steam Deck crash",
   "publication": {
-    "published": true,
-    "url": "https://github.com/PurplefinNeptuna/mhgu-damage-numbers/releases/tag/r48",
-    "date": "2026-11-24"
+    "published": false,
+    "url": null,
+    "date": null
   },
-  "version": "r48",
+  "version": "r49",
   "package_name": "damage-numbers",
-  "archive": "damage-numbers-r48.zip",
-  "runtime_test": "The user ran r48 on MHGURecomp with Purple-lib r20 (\"its ran\"); recomplog.txt logs \"r48 loaded: 11 Forge hooks\", the Purple-lib registration and a settings save, and the installed NRO matches the release. r47 ran there before with \"okay, it working at least\".",
+  "archive": "damage-numbers-r49-candidate.zip",
+  "runtime_test": "r49 has not run. See EVIDENCE.json.",
   "gamebanana": {
     "ai_code": {
       "used": true,
@@ -103,24 +103,24 @@
   ],
   "payloads": {
     "romfs/nativeNX/plugins/damage_numbers.nro": {
-      "source": "build/damage-numbers/candidates/r48/package/romfs/nativeNX/plugins/damage_numbers.nro",
-      "sha256": "b352c01651b72e81b6c762c85d18f91665a7c943703cdba69dc8e29205d4a9ac"
+      "source": "build/damage-numbers/candidates/r49/package/romfs/nativeNX/plugins/damage_numbers.nro",
+      "sha256": ""
     },
     "romfs/nativeNX/plugins/damage-numbers/OpenSans.ttf": {
-      "source": "build/damage-numbers/candidates/r48/package/romfs/nativeNX/plugins/damage-numbers/OpenSans.ttf",
-      "sha256": "10b26270e158e51b7f26327aff359a7f7170ccc5904c1c82523bf5e372d5f117"
+      "source": "build/damage-numbers/candidates/r49/package/romfs/nativeNX/plugins/damage-numbers/OpenSans.ttf",
+      "sha256": ""
     },
     "romfs/nativeNX/plugins/damage-numbers/rise-slash.rgba": {
-      "source": "build/damage-numbers/candidates/r48/package/romfs/nativeNX/plugins/damage-numbers/rise-slash.rgba",
-      "sha256": "d4724a2caff4c13e91a541f0e7d203c74e05c40dedd6f78c55426ccd3396230e"
+      "source": "build/damage-numbers/candidates/r49/package/romfs/nativeNX/plugins/damage-numbers/rise-slash.rgba",
+      "sha256": ""
     },
     "romfs/nativeNX/plugins/damage-numbers/wilds-effects.rgba": {
-      "source": "build/damage-numbers/candidates/r48/package/romfs/nativeNX/plugins/damage-numbers/wilds-effects.rgba",
-      "sha256": "fe15190c98259443a01add264777b2b4bee994bbd58f9c8f5f12338abb399f2b"
+      "source": "build/damage-numbers/candidates/r49/package/romfs/nativeNX/plugins/damage-numbers/wilds-effects.rgba",
+      "sha256": ""
     },
     "manifest.txt": {
-      "source": "build/damage-numbers/candidates/r48/package/manifest.txt",
-      "sha256": "6d8feb6d633b8392ece276e19fd625c70b519e4c42d3b797fb426b110dcdd53b"
+      "source": "build/damage-numbers/candidates/r49/package/manifest.txt",
+      "sha256": ""
     }
   },
   "evidence": {
@@ -130,15 +130,14 @@
     "manual": [
       "mods/damage-numbers/EVIDENCE.json"
     ],
-    "static_summary": "r48: pinned toolchain build; ./build.sh test passed (41 core behavior tests including the Purple-lib rows and text limits and the preview, its spots kept in the world across loops, 7 config tests including an r42 INI with other and no spread, r25 parity, 24 r2 pixel scenes unchanged at spread 1.0, ARM gateways); verify: \"PASS: ARM32 layouts, 74 resolved imports, callbacks, 15 game windows and twelve NZCVQ restores\" with purplelib_on_register exported. No emulator run.",
+    "static_summary": "r49: not built yet.",
     "manual_summary": "The user ran r48 on MHGURecomp with Purple-lib r20 (\"its ran\"): recomplog.txt logs \"[damage-numbers] r48 loaded: 11 Forge hooks\", \"settings and help added to Purple-lib\" and \"settings saved\", and the installed NRO matches the release (b352c016). r47 ran there before (\"okay, it working at least\")."
   },
   "support": {
     "DEVELOPMENT.md": "mods/damage-numbers/DEVELOPMENT.md",
     "EVIDENCE.json": "mods/damage-numbers/EVIDENCE.json"
   },
-  "approval": {
-    "date": "2026-11-14",
-    "basis": "The user asked \"okay, it working at least, update the readme based on newest purple-lib info, and then promote\" after the r47 MHGURecomp run, and chose \"Clean to r48, then promote\" when asked how to promote. r48 removes only r47's preview diagnostic log line and is promoted on static validation; r47 on MHGURecomp with Purple-lib r20 is the runtime evidence. Not covered: Eden, Ryubing, Switch hardware, the Gathering Hub preview, and the non-English text."
-  }
+  "candidate": "build/damage-numbers/candidates/r49/delivery",
+  "candidate_builder": "scripts/build.py",
+  "archives": {}
 }
