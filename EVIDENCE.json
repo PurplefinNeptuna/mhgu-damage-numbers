@@ -2698,13 +2698,14 @@
   "recomp_r49_2026_12_01": {
     "emulator": "MHGURecomp Linux",
     "nro_sha256": "cfb4de4332f72cfffa1f80df290751a3553982a74f4aabd1585c6b284c28ca69",
-    "user_report": "\"i ran it, check logs for error\"",
+    "user_report": "\"i ran it, check logs for error\"; asked how the outlines looked: \"thicker, but thats okay\"",
     "recomp_log": "/mnt/storage2/Programs/MHGURecomp/recomplog.txt",
     "recomp_lines": [
       "[forge] [INFO] [damage-numbers] r49 loaded: 11 Forge hooks",
       "[forge] [INFO] [damage-numbers] settings and help added to Purple-lib",
       "[exit] code 0 (closed normally)"
     ],
-    "note": "No damage_numbers.nro null-page or unmapped-page line, at a log level that printed 7 other [forge] [WARN] lines. The ini has style = wilds and the log shows quest 1010124 with monsters; whether numbers were drawn, and how the outline looked, is not in the log."
+    "note": "No damage_numbers.nro null-page or unmapped-page line, at a log level that printed 7 other [forge] [WARN] lines. The ini has style = wilds and the log shows quest 1010124 with monsters; whether numbers were drawn, and how the outline looked, is not in the log.",
+    "accepted": "Gameplay-accepted on MHGURecomp. The tester named only the thickness; which styles were seen is not stated."
   }
 }
