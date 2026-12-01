@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Check the production renderer against frozen r2 pixels and the unchanged C++ oracle."""
-import json, math, subprocess, sys, hashlib, shutil
+import json
+import math
+import subprocess
+import sys
+import hashlib
+import shutil
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from paths import MOD, BUILD_ROOT, WORK_ROOT, CARGO_TARGET
@@ -24,12 +29,14 @@ stub = out / 'forge/log.h'
 stub.parent.mkdir(exist_ok=True)
 stub.write_text('extern "C" void forge_log_info(const char*,...);\n#define forge_log_warn forge_log_info\n')
 sources = [MOD / 'tests/visual.cpp', MOD / 'tests/oracle/cosmetics.cpp', cimgui / 'cimgui.cpp',
-           *[cimgui / 'imgui' / name for name in ['imgui.cpp', 'imgui_draw.cpp', 'imgui_tables.cpp', 'imgui_widgets.cpp', 'imgui_demo.cpp']]]
+           *[cimgui / 'imgui' / name for name in ['imgui.cpp', 'imgui_draw.cpp', 'imgui_tables.cpp',
+               'imgui_widgets.cpp', 'imgui_demo.cpp']]]
 library = CARGO_TARGET / 'x86_64-unknown-linux-gnu/release/libdamage_numbers_render_harness.a'
 subprocess.run(['c++', '-std=c++17', '-O2', '-DDAMAGE_NUMBERS_HOST_VISUAL',
                 *['-I' + str(p) for p in [cimgui, out, MOD / 'tests/oracle/assets', MOD / 'tests/oracle']],
                 *map(str, sources), str(library), '-ldl', '-lpthread', '-lm',
-                '-Wl,--wrap=igImFileOpen,--wrap=igImFileClose,--wrap=igImFileRead,--wrap=igRegisterUserTexture,--wrap=igUnregisterUserTexture', '-o', str(out / 'visual')], check=True)
+                '-Wl,--wrap=igImFileOpen,--wrap=igImFileClose,--wrap=igImFileRead,--wrap=igRegisterUserTexture,--wrap=igUnregisterUserTexture',
+                '-o', str(out / 'visual')], check=True)
 subprocess.run([out / 'visual', MOD / 'vendor/fonts/Roboto-Medium.ttf', out], cwd=out, check=True)
 references = json.loads((MOD / 'tests/r2-pixels/manifest.json').read_text())
 scenes = []

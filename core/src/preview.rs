@@ -31,7 +31,14 @@ pub fn unproject(p: Point, v: &View, depth: f32) -> Option<Vec3> {
     let m = &v.world_to_clip;
     let nx = (p.x - v.x) / v.width * 2.0 - 1.0;
     let ny = 1.0 - (p.y - v.y) / v.height * 2.0;
-    let row = |r: usize, n: f32| [m[r * 4] - n * m[12], m[r * 4 + 1] - n * m[13], m[r * 4 + 2] - n * m[14], m[r * 4 + 3] - n * m[15]];
+    let row = |r: usize, n: f32| {
+        [
+            m[r * 4] - n * m[12],
+            m[r * 4 + 1] - n * m[13],
+            m[r * 4 + 2] - n * m[14],
+            m[r * 4 + 3] - n * m[15],
+        ]
+    };
     let (a, b) = (row(0, nx), row(1, ny));
     let c = [m[12], m[13], m[14], m[15] - depth];
     let det3 = |x: [f32; 3], y: [f32; 3], z: [f32; 3]| {
@@ -159,7 +166,14 @@ impl PreviewState {
                 }
             });
             self.random ^= now.to_bits() | 1;
-            self.run = Some(Run { start: now, length: loop_length(s.preview, s.lifetime), mode: s.preview, spawned: 0, anchors, flat });
+            self.run = Some(Run {
+                start: now,
+                length: loop_length(s.preview, s.lifetime),
+                mode: s.preview,
+                spawned: 0,
+                anchors,
+                flat,
+            });
         }
         let Some(run) = self.run.as_mut() else { return *view };
         let (start, anchors, flat) = (run.start, run.anchors, run.flat);
@@ -183,7 +197,12 @@ impl PreviewState {
                 self.serial = self.serial.wrapping_add(1).max(1);
                 let damage = 1 + self.next(150) as i32;
                 self.model.capture(Event {
-                    key: HitKey { epoch: self.model.epoch, serial: self.serial, target: spot as u32 + 1, application: 0 },
+                    key: HitKey {
+                        epoch: self.model.epoch,
+                        serial: self.serial,
+                        target: spot as u32 + 1,
+                        application: 0,
+                    },
                     position: Some(anchor),
                     total_damage: damage,
                     physical_hzv: kind.hzv,

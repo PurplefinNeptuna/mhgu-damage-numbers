@@ -70,7 +70,8 @@ impl Resources {
             forge::fs::romfs::mount_point()
         ))
         .unwrap();
-        // SAFETY: the configuration constructor and destructor use Forge's active ImGui allocator. Glyph ranges are static and NUL-terminated.
+        // SAFETY: the configuration constructor and destructor use Forge's active ImGui allocator.
+        // Glyph ranges are static and NUL-terminated.
         unsafe {
             let cfg = ImFontConfig_ImFontConfig();
             if !cfg.is_null() {
@@ -236,7 +237,8 @@ impl Resources {
             return;
         }
         let r = RECTS[index];
-        // SAFETY: registered atlas and current draw list remain live during the render callback; rectangles index the pinned atlas.
+        // SAFETY: registered atlas and current draw list remain live during the render callback;
+        // rectangles index the pinned atlas.
         unsafe {
             draw.add_image(
                 ImTextureData_GetTexRef(self.wilds),
@@ -367,7 +369,8 @@ impl Resources {
         else {
             return;
         };
-        // SAFETY: draw list and font belong to this context. Only vertices emitted by this text call are edited, within VtxBuffer.Size.
+        // SAFETY: draw list and font belong to this context. Only vertices emitted by this text
+        // call are edited, within VtxBuffer.Size.
         unsafe {
             let text = |x: f32, y: f32, color: u32| {
                 // Remember the first new vertex so Rise's width stretch touches only this
@@ -502,7 +505,13 @@ impl Resources {
             imgui_color(0x702c24, 0.94),
             0.0,
         );
-        draw.add_text_with_font(&font, size, ImVec2::new(frame.left + pad_x, frame.top + pad_y), imgui_color(0xf3d36b, 1.0), LABEL);
+        draw.add_text_with_font(
+            &font,
+            size,
+            ImVec2::new(frame.left + pad_x, frame.top + pad_y),
+            imgui_color(0xf3d36b, 1.0),
+            LABEL,
+        );
         for dot in dots.into_iter().flatten() {
             let at = ImVec2::new(dot.x, dot.y);
             draw.add_circle_filled(at, 3.0 * k, imgui_color(0x0c0906, 0.6), 0);

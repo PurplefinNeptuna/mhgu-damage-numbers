@@ -1,5 +1,8 @@
 from paths import MOD, SCRIPTS, FORGE, DEPS, PYTHON, CONTAINER_STORAGE, input_path
-import ctypes, ctypes.util, struct, hashlib
+import ctypes
+import ctypes.util
+import struct
+import hashlib
 from mhgu_binary import nso_segments
 from paths import input_path
 def nso_exports(source):
@@ -57,4 +60,5 @@ def nso_exports(source):
 def snapshot():
     path=input_path('forge')
     data=path.read_bytes()
-    return [{'emulator':'configured','path':str(path),'sha256':hashlib.sha256(data).hexdigest(),'exports':sorted(nso_exports(data)),'activation':'not inferred'}]
+    return [{'emulator':'configured','path':str(path),'sha256':hashlib.sha256(data).hexdigest(),
+        'exports':sorted(nso_exports(data)),'activation':'not inferred'}]

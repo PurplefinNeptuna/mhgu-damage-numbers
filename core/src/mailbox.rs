@@ -92,7 +92,8 @@ impl Mailbox {
             cursor.overwritten = cursor.overwritten.wrapping_add(1);
             return None;
         }
-        // SAFETY: All bit patterns are valid for Record's integers and floats. Ticket checks reject concurrent overwrite.
+        // SAFETY: All bit patterns are valid for Record's integers and floats.
+        // Ticket checks reject concurrent overwrite.
         Some(unsafe { core::mem::transmute::<[u32; WORDS], Record>(words) })
     }
 }

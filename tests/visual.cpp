@@ -40,7 +40,8 @@ extern "C" ImFileHandle __wrap_igImFileOpen(const char* path, const char* mode) 
     return file;
 }
 extern "C" bool __wrap_igImFileClose(ImFileHandle file) {
-    assert(live_files.erase(file) == 1); ++closes;
+    assert(live_files.erase(file) == 1);
+    ++closes;
     return __real_igImFileClose(file);
 }
 extern "C" ImU64 __wrap_igImFileRead(void* data, ImU64 size, ImU64 count, ImFileHandle file) {
@@ -103,8 +104,11 @@ std::vector<Scene> scenes() {
 // Feed identical copied hits into the frozen oracle at each resolution/scale.
 void cpp_scene(const Scene& s, ImDrawList* draw) {
     using namespace damage_numbers;
-    Model model; model.reset(7);
-    Settings settings; settings.style = VisualStyle(s.style); settings.scale = s.scale;
+    Model model;
+    model.reset(7);
+    Settings settings;
+    settings.style = VisualStyle(s.style);
+    settings.scale = s.scale;
     model.configure(settings);
     int amounts[] = {40,47,12,6,155,111,888,1,9999};
     for (unsigned i = 0; i < 9; ++i) {
@@ -115,7 +119,8 @@ void cpp_scene(const Scene& s, ImDrawList* draw) {
     }
     model.update(s.age, true);
     View view{{1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1},0,0,s.width,s.height,DepthRange::ZeroToOne};
-    DrawNumber numbers[128]; PlacementState cache;
+    DrawNumber numbers[128];
+    PlacementState cache;
     unsigned count = layout(model,view,s.age,numbers,cache,cosmetics_measure);
     ImDrawList_PushClipRect(draw,{0,0},{s.width,s.height},true);
     for (unsigned i=0;i<count;++i) cosmetics_draw_effect(draw,numbers[i]);
@@ -133,8 +138,11 @@ void faults(const char* font_path, const std::string& output) {
         auto* ctx = igCreateContext(nullptr);
         if (ctx == previous) ++reused;
         igSetCurrentContext(ctx);
-        auto* io = igGetIO_Nil(); io->BackendFlags |= ImGuiBackendFlags_RendererHasTextures;
-        io->DisplaySize = {1920,1080}; io->DeltaTime = 1.f/60; io->IniFilename = nullptr;
+        auto* io = igGetIO_Nil();
+        io->BackendFlags |= ImGuiBackendFlags_RendererHasTextures;
+        io->DisplaySize = {1920,1080};
+        io->DeltaTime = 1.f/60;
+        io->IniFilename = nullptr;
         ImFontAtlas_AddFontFromFileTTF(io->Fonts, font_path, 24, nullptr, nullptr);
         std::vector<std::filesystem::path> modified;
         auto remove = [&](const char* name, bool wrong_size) {
@@ -148,19 +156,27 @@ void faults(const char* font_path, const std::string& output) {
         if (mode == 2 || mode == 4 || mode == 7) remove("rise-slash.rgba", false);
         if (mode == 3) remove("rise-slash.rgba", true);
         if (mode == 4) remove("OpenSans.ttf", false);
-        opens = closes = reads = 0; live_files.clear();
+        opens = closes = reads = 0;
+        live_files.clear();
         fail_read = mode == 5 ? 0 : mode == 6 ? 1 : -1;
         rs_initialize();
         unsigned initialized_opens = opens;
-        rs_initialize(); assert(opens == initialized_opens);
-        igNewFrame(); rs_scene(2, .05f, 1920, 1080, 1); igRender();
-        auto* dd = igGetDrawData(); assert(dd->TotalVtxCount > 0);
+        rs_initialize();
+        assert(opens == initialized_opens);
+        igNewFrame();
+        rs_scene(2, .05f, 1920, 1080, 1);
+        igRender();
+        auto* dd = igGetDrawData();
+        assert(dd->TotalVtxCount > 0);
         assert(live_user_textures.size() == (mode == 4 || mode == 7 ? 0u : 1u));
         assert(live_files.empty() && opens == closes);
         unsigned attempted_opens = opens;
-        igNewFrame(); rs_scene(2, .05f, 1920, 1080, 1); igRender();
+        igNewFrame();
+        rs_scene(2, .05f, 1920, 1080, 1);
+        igRender();
         assert(opens == attempted_opens && live_files.empty());
-        igDestroyContext(ctx); previous = ctx;
+        igDestroyContext(ctx);
+        previous = ctx;
         assert(live_user_textures.empty());
         for (const auto& path : modified) {
             std::filesystem::remove(path);
@@ -178,22 +194,31 @@ int main(int argc, char** argv) {
     if (argc == 4) { faults(argv[1], argv[2]); return 0; }
     std::vector<ImGuiContext*> contexts;
     for (const auto& s : scenes()) for (bool rust : {false,true}) {
-        auto* ctx = igCreateContext(nullptr); contexts.push_back(ctx); igSetCurrentContext(ctx);
-        auto* io = igGetIO_Nil(); io->BackendFlags |= ImGuiBackendFlags_RendererHasTextures;
-        io->DisplaySize = {s.width,s.height}; io->DeltaTime=1.f/60; io->IniFilename=nullptr;
+        auto* ctx = igCreateContext(nullptr);
+        contexts.push_back(ctx);
+        igSetCurrentContext(ctx);
+        auto* io = igGetIO_Nil();
+        io->BackendFlags |= ImGuiBackendFlags_RendererHasTextures;
+        io->DisplaySize = {s.width,s.height};
+        io->DeltaTime=1.f/60;
+        io->IniFilename=nullptr;
         ImFontAtlas_AddFontFromFileTTF(io->Fonts,argv[1],24,nullptr,nullptr);
         tracking_rust = rust;
         if (rust) {
             unsigned before = opens;
-            rs_initialize(); assert(opens == before + 1 && live_files.empty());
+            rs_initialize();
+            assert(opens == before + 1 && live_files.empty());
         } else damage_numbers::cosmetics_init(ctx);
-        igNewFrame(); auto* draw=igGetBackgroundDrawList_Nil();
-        if (rust) rs_scene(s.style,s.age,s.width,s.height,s.scale); else cpp_scene(s,draw);
+        igNewFrame();
+        auto* draw=igGetBackgroundDrawList_Nil();
+        if (rust) rs_scene(s.style,s.age,s.width,s.height,s.scale);
+        else cpp_scene(s,draw);
         igRender();
         std::string name = std::to_string(s.style) + "-" + std::to_string(int(s.height))
             + "-" + std::to_string(s.scale) + "-" + std::to_string(s.age);
         std::string path=std::string(argv[2])+"/"+(rust?"rust-":"cpp-")+name;
-        std::filesystem::create_directories(path); dump(draw,path);
+        std::filesystem::create_directories(path);
+        dump(draw,path);
     }
     for(auto* ctx:contexts) { igSetCurrentContext(ctx); igDestroyContext(ctx); }
     assert(live_user_textures.empty() && live_files.empty());

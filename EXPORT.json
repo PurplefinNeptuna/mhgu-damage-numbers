@@ -35,6 +35,7 @@
     "core/src/preview.rs",
     "core/src/purple_lib.rs",
     "core/tests/behavior.rs",
+    "core/tests/purple_lib.rs",
     "dependencies.lock.json",
     "docs/worked/damage-capture.md",
     "docs/worked/damage-view.md",

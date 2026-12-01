@@ -54,7 +54,8 @@ def doctor():
     for name, path in [('rustc', rust / 'rustc'), ('cargo_forge', converter())]:
         if digest(path) != lock['tool_sha256'][name]:
             raise ValueError('Pinned tool binary differs: ' + name)
-    if not (MOD/'vendor/crates').is_dir(): raise ValueError('Dependencies missing: run ./build.sh fetch')
+    if not (MOD/'vendor/crates').is_dir():
+        raise ValueError('Dependencies missing: run ./build.sh fetch')
     for name, expected in lock['files'].items():
         if digest(MOD / name) != expected:
             raise ValueError('Pinned dependency differs: ' + name)
@@ -135,7 +136,8 @@ def test(host=False):
         run([CONFIG.get('arm_python', ROOT / 'tools/mwc-analysis-venv/bin/python'), MOD / 'tests/viewport.py'])
         verify()
     record('tests.json', {'status': 'PASSED', 'host': True, 'arm_verified': not host,
-                          'nro_sha256': digest(nro) if not host else None, 'asset_sha256': asset_hashes(), 'runtime_test': 'NOT RUN'})
+                          'nro_sha256': digest(nro) if not host else None, 'asset_sha256': asset_hashes(),
+                          'runtime_test': 'NOT RUN'})
 
 
 def verify():
@@ -190,7 +192,8 @@ def package():
                 'package_name': 'damage-numbers', 'payloads': payloads, 'archive_sha256': digest(archive)}
     (dest / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     (dest / 'SHA256SUMS').write_text(''.join(digest(path) + '  ' + str(path.relative_to(dest)) + '\n'
-                                          for path in sorted(dest.rglob('*')) if path.is_file() and path.name != 'SHA256SUMS'))
+                                          for path in sorted(dest.rglob('*'))
+                                          if path.is_file() and path.name != 'SHA256SUMS'))
     with zipfile.ZipFile(archive) as zipped:
         assert zipped.testzip() is None and zipped.read('README.md') == guide
         assert set(zipped.namelist()) == {'README.md', *('damage-numbers/' + name for name in payloads)}
@@ -204,12 +207,14 @@ def package():
 
 
 def fetch():
-    import fetch_vendor;fetch_vendor.main()
+    import fetch_vendor
+    fetch_vendor.main()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['doctor', 'fetch', 'prepare', 'build', 'test', 'verify', 'package', 'export'])
+    parser.add_argument('command', choices=['doctor', 'fetch', 'prepare', 'build', 'test', 'verify', 'package',
+        'export'])
     parser.add_argument('--host', action='store_true')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()

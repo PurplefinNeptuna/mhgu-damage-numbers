@@ -1,4 +1,7 @@
-//! Damage Numbers r48: Spread setting, FSR jitter ignored, a letterboxed or stretched picture is projected in its own shape, Recomp overlay ignores the render-resolution crop, out-of-view hits stay hidden until seen, map-fired siege shells, kinsect, gray poison, weak-point-coloured blast and mount knockdown.
+//! Damage Numbers r48: Spread setting, FSR jitter ignored, a letterboxed or stretched picture is
+//! projected in its own shape, Recomp overlay ignores the render-resolution crop, out-of-view hits
+//! stay hidden until seen, map-fired siege shells, kinsect, gray poison, weak-point-colored blast
+//! and mount knockdown.
 // The Switch plugin has no Rust standard library. alloc provides owned buffers
 // through Forge's allocator; portable logic lives in the separate core crate.
 #![no_std]
@@ -75,7 +78,8 @@ pub unsafe extern "C" fn forge_onImGuiInit(
     alloc: *mut core::ffi::c_void,
     free: *mut core::ffi::c_void,
 ) {
-    // SAFETY: Forge supplies its live context and matching allocator callbacks. These references remain scoped to initialization.
+    // SAFETY: Forge supplies its live context and matching allocator callbacks.
+    // These references remain scoped to initialization.
     unsafe {
         let context = &mut *(ctx as *mut forge::sys::imgui::ImGuiContext);
         forge::imgui::set_current_context(context);

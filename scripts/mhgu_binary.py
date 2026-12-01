@@ -220,7 +220,8 @@ def dynamic_exports(elf):
     tables = [s for s in sections if s[1] == 11]
     if len(tables) != 1:
         raise ValueError("Expected one ELF dynamic symbol table")
-    table = tables[0]; strings = sections[table[6]]
+    table = tables[0]
+    strings = sections[table[6]]
     names = elf[strings[4]:strings[4] + strings[5]]
     exports = {}
     for index in range(table[5] // 16):

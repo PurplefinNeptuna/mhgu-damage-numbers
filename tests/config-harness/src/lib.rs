@@ -7,7 +7,10 @@ pub mod config {
 }
 #[path = "../../../src/config.rs"]
 pub mod settings;
-thread_local! {static FILES:std::cell::RefCell<std::collections::BTreeMap<String,Vec<u8>>>=Default::default();static MOUNTS:std::cell::Cell<u32>=const{std::cell::Cell::new(0)};}
+thread_local! {
+    static FILES: std::cell::RefCell<std::collections::BTreeMap<String, Vec<u8>>> = Default::default();
+    static MOUNTS: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+}
 pub mod fs {
     pub fn file_exists(path: &str) -> bool {
         super::FILES.with(|files| files.borrow().contains_key(path))

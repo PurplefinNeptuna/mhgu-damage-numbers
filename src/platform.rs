@@ -102,7 +102,8 @@ impl Memory for NativeMemory {
         if !readable(address, 4) || address & 3 != 0 {
             return 0;
         }
-        // SAFETY: mapping and alignment were checked; volatile copies do not create a Rust reference to game-owned memory.
+        // SAFETY: mapping and alignment were checked; volatile copies do not create a Rust
+        // reference to game-owned memory.
         unsafe { core::ptr::read_volatile(address as *const u32) }
     }
     fn byte(&self, address: u32) -> u8 {

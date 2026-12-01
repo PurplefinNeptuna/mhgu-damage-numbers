@@ -88,5 +88,6 @@ int main(void) {
     forge_hook_create(target, (void*)(uintptr_t)0x30000000, &original);
     assert(!original && target[0] == 0xe92d4010 && target[1] == 0xe1a04000);
     reset();
-    puts("PASS: native pool shares 176 bytes for eleven hooks; allocation, fallback and capacity failures preserve targets");
+    puts(
+        "PASS: native pool shares 176 bytes for eleven hooks; allocation, fallback and capacity failures preserve targets");
 }

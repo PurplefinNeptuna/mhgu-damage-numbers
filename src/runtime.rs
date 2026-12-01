@@ -38,7 +38,8 @@ struct Shared {
 }
 // SAFETY: value is accessed only under lock. ImGui work is further confined to Forge's elected render thread.
 unsafe impl Sync for Shared {}
-// SAFETY: Shared remains in its process-lifetime cell; moving its initialized state does not expose raw resource pointers.
+// SAFETY: Shared remains in its process-lifetime cell; moving its initialized state does not
+// expose raw resource pointers.
 unsafe impl Send for Shared {}
 // The callback side owns model/history, mailbox cursors, placement cache,
 // settings-load state and ImGui resources. None is borrowed by a game hook.
@@ -471,7 +472,9 @@ pub fn panel() {
             2.0,
             forge::sys::imgui::ImGuiSliderFlags::AlwaysClamp,
         );
-        forge::imgui::set_item_tooltip(c"How far apart numbers move when they would overlap. 0 stacks them on the hit.");
+        forge::imgui::set_item_tooltip(
+            c"How far apart numbers move when they would overlap. 0 stacks them on the hit.",
+        );
         if forge::imgui::button(
             c"Restore defaults##damage-numbers",
             forge::sys::imgui::ImVec2::new(0.0, 0.0),

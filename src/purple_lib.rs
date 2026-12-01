@@ -29,7 +29,10 @@ pub fn shown() -> bool {
     }
     // SAFETY: only Purple-lib's process-lifetime table is stored; each field is read through the raw
     // pointer, and `help_shown` only when the table is version 4 or later and so contains it.
-    unsafe { ((*api).options_shown)(&OPTIONS.0) && ((*api).version < api::HELP_SHOWN_VERSION || !((*api).help_shown)(&OPTIONS.0)) }
+    unsafe {
+        ((*api).options_shown)(&OPTIONS.0)
+            && ((*api).version < api::HELP_SHOWN_VERSION || !((*api).help_shown)(&OPTIONS.0))
+    }
 }
 
 extern "C" fn title(_: *mut c_void, _: u32) -> *const c_char {
@@ -150,7 +153,15 @@ const fn topic(row: usize) -> Help {
         open: None,
     }
 }
-static HELP: Shared<[Help; api::TOPICS]> = Shared([topic(0), topic(1), topic(2), topic(3), topic(4), topic(5), topic(6)]);
+static HELP: Shared<[Help; api::TOPICS]> = Shared([
+    topic(0),
+    topic(1),
+    topic(2),
+    topic(3),
+    topic(4),
+    topic(5),
+    topic(6),
+]);
 
 pub enum Registered {
     /// Purple-lib is older than `API_VERSION`; nothing was registered.
@@ -168,7 +179,8 @@ pub enum Registered {
 /// `purple` is Purple-lib's non-null table, valid for the whole run; it may end before `help_shown`.
 pub unsafe fn register(purple: *const Api) -> Registered {
     // SAFETY: the caller's contract; only fields every version 3 table has are read here.
-    let (version, add_options, add_set_help) = unsafe { ((*purple).version, (*purple).add_options, (*purple).add_set_help) };
+    let (version, add_options, add_set_help) =
+        unsafe { ((*purple).version, (*purple).add_options, (*purple).add_set_help) };
     static CALLED: AtomicBool = AtomicBool::new(false);
     // A later Purple-lib still reads these records, by their `size`; an older one lacks the API.
     if version < api::API_VERSION {

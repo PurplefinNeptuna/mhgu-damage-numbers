@@ -48,8 +48,10 @@ def relative(value):
 def local(root, value):
     name = relative(value)
     if (root/'mod.json').is_file() and (root/'DISTRIBUTION.json').is_file():
-        mod=json.loads((root/'mod.json').read_text())['mod'];prefix=f'mods/{mod}/'
-        if value.startswith(prefix):name=relative(value[len(prefix):])
+        mod=json.loads((root/'mod.json').read_text())['mod']
+        prefix=f'mods/{mod}/'
+        if value.startswith(prefix):
+            name=relative(value[len(prefix):])
     path = root/name
     require(not root.is_symlink(), f'Symlink root: {root}')
     for part in [path, *path.parents]:
@@ -227,7 +229,8 @@ def readme_html(blob):
                 while end < len(lines) and lines[end].strip() != '```':
                     end += 1
                 require(end < len(lines), 'Unclosed README code block')
-                output.append('<pre><code>' + escape('\n'.join(lines[index + 1:end])).replace('=', '&#61;') + '</code></pre>')
+                output.append('<pre><code>' + escape('\n'.join(lines[index + 1:end])).replace('=', '&#61;')
+                    + '</code></pre>')
                 index = end + 1
             elif table_start(lines, index):
                 headers = cells(line)
@@ -521,8 +524,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
     checker = commands.add_parser('check', help='Check every current mod, including future directories')
-    checker.add_argument('--source-only', action='store_true', help='Validate tracked records without generated artifacts')
-    checker.add_argument('--staged', action='store_true', help='Validate the actual Git index and staged support sources')
+    checker.add_argument('--source-only', action='store_true',
+        help='Validate tracked records without generated artifacts')
+    checker.add_argument('--staged', action='store_true',
+        help='Validate the actual Git index and staged support sources')
     packager = commands.add_parser('package', help='Package approved, pinned inputs after mod-specific validation')
     packager.add_argument('mod')
     packager.add_argument('--refresh-support', action='store_true')
@@ -542,7 +547,8 @@ def main():
         archive = package(args.mod, refresh_support=args.refresh_support)
         print(f'Verified: {archive}\nSHA-256: {digest(archive.read_bytes())}')
     else:
-        require(not (ROOT/'mod.json').exists(), 'This source repo is already registered; initialize new mods from the coordinating workspace')
+        require(not (ROOT/'mod.json').exists(),
+            'This source repo is already registered; initialize new mods from the coordinating workspace')
         from standalone_mods import scaffold
         path = scaffold(ROOT/'mods'/args.mod, args.mod, args.kind)
         print(f'Scaffolded standalone {args.kind}: {path}')

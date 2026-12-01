@@ -116,7 +116,8 @@ def verify():
     address = names['dn_abi']
     actual = data[address:address + len(native)]
     if actual != native:
-        raise ValueError('Rust/native ARM32 layout mismatch: ' + str((struct.unpack('<30I', actual), struct.unpack('<30I', native))))
+        raise ValueError('Rust/native ARM32 layout mismatch: ' + str((struct.unpack('<30I', actual),
+            struct.unpack('<30I', native))))
     build = json.loads((BUILD_ROOT / 'build.json').read_text())
     hashes = asset_hashes()
     if digest(package / 'damage_numbers.nro') != build['nro_sha256'] or hashes != build['asset_sha256']:
@@ -140,7 +141,9 @@ def verify():
               'asset_sha256': hashes, 'embedded_artwork': False, 'production_decoder': False,
               'nro_bytes': len(data), 'bss_bytes': struct.unpack_from('<I', data, 56)[0], 'text_relocations': False,
               'ordinary_hook_slot_bytes': 11 * 16, 'forge_pool_chunk_bytes': 16384,
-              'forge_pool_max_chunks': 2, 'allocation_evidence': 'native host fixture; runtime allocation not measured', 'runtime_test': 'NOT RUN'}
+              'forge_pool_max_chunks': 2,
+              'allocation_evidence': 'native host fixture; runtime allocation not measured',
+              'runtime_test': 'NOT RUN'}
     (BUILD_ROOT / 'verify.json').write_text(json.dumps(report, indent=2) + '\n')
     print(f'PASS: ARM32 layouts, {len(imports)} resolved imports, callbacks, 15 game windows and twelve NZCVQ restores')
 

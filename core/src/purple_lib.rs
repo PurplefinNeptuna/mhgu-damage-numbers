@@ -1,8 +1,8 @@
 //! Optional settings page and page help in Purple-lib (its `API.md`). Purple-lib calls the plugin's
 //! `purplelib_on_register` with its table of functions; without Purple-lib nothing here runs. The
 //! records mirror Purple-lib's API version 3 (Purple-lib r17 and later) and the table version 4
-//! (r19 and later), whose last entry exists only when `version` is 4 or more. Row texts and the mapping between row values and `Settings` live here
-//! so the host tests can check them.
+//! (r19 and later), whose last entry exists only when `version` is 4 or more. Row texts and the
+//! mapping between row values and `Settings` live here so the host tests can check them.
 use crate::{Preview, Settings, Style};
 use core::ffi::{CStr, c_char, c_void};
 
@@ -188,7 +188,15 @@ pub struct RowText {
 }
 pub static ROW_TEXT: [RowText; ROWS as usize] = [
     RowText {
-        name: [c"Show damage numbers", c"Afficher les dégâts", c"Mostrar daño", c"Schadenszahlen zeigen", c"Mostra i danni", c"顯示傷害數字", c"显示伤害数字"],
+        name: [
+            c"Show damage numbers",
+            c"Afficher les dégâts",
+            c"Mostrar daño",
+            c"Schadenszahlen zeigen",
+            c"Mostra i danni",
+            c"顯示傷害數字",
+            c"显示伤害数字",
+        ],
         help: [
             c"Show the damage of each hit where it\r\nlanded.",
             c"Affiche les dégâts de chaque coup là\r\noù il a touché.",
@@ -212,7 +220,15 @@ pub static ROW_TEXT: [RowText; ROWS as usize] = [
         ],
     },
     RowText {
-        name: [c"Number size", c"Taille des chiffres", c"Tamaño de los números", c"Zahlengröße", c"Dimensione numeri", c"數字大小", c"数字大小"],
+        name: [
+            c"Number size",
+            c"Taille des chiffres",
+            c"Tamaño de los números",
+            c"Zahlengröße",
+            c"Dimensione numeri",
+            c"數字大小",
+            c"数字大小",
+        ],
         help: [
             c"Make the numbers bigger or smaller.",
             c"Agrandit ou réduit les chiffres.",
@@ -248,7 +264,15 @@ pub static ROW_TEXT: [RowText; ROWS as usize] = [
         ],
     },
     RowText {
-        name: [c"Preview mode", c"Mode d'aperçu", c"Modo de vista previa", c"Vorschaumodus", c"Modalità anteprima", c"預覽模式", c"预览模式"],
+        name: [
+            c"Preview mode",
+            c"Mode d'aperçu",
+            c"Modo de vista previa",
+            c"Vorschaumodus",
+            c"Modalità anteprima",
+            c"預覽模式",
+            c"预览模式",
+        ],
         help: [
             c"How the preview on the left shows\r\nhits. Real numbers don't change.",
             c"Comment l'aperçu montre les coups. Les\r\nvrais chiffres ne changent pas.",
@@ -260,7 +284,15 @@ pub static ROW_TEXT: [RowText; ROWS as usize] = [
         ],
     },
     RowText {
-        name: [c"Random hit types", c"Types de coups aléatoires", c"Tipos de golpe aleatorios", c"Zufällige Trefferarten", c"Tipi di colpo casuali", c"隨機攻擊類型", c"随机攻击类型"],
+        name: [
+            c"Random hit types",
+            c"Types de coups aléatoires",
+            c"Tipos de golpe aleatorios",
+            c"Zufällige Trefferarten",
+            c"Tipi di colpo casuali",
+            c"隨機攻擊類型",
+            c"随机攻击类型",
+        ],
         help: [
             c"Give each preview hit a random type.",
             c"Donne un type au hasard à chaque coup\r\nde l'aperçu.",
@@ -272,7 +304,15 @@ pub static ROW_TEXT: [RowText; ROWS as usize] = [
         ],
     },
     RowText {
-        name: [c"Restore defaults", c"Valeurs par défaut", c"Valores por defecto", c"Standardwerte", c"Valori predefiniti", c"恢復預設值", c"恢复默认值"],
+        name: [
+            c"Restore defaults",
+            c"Valeurs par défaut",
+            c"Valores por defecto",
+            c"Standardwerte",
+            c"Valori predefiniti",
+            c"恢復預設值",
+            c"恢复默认值",
+        ],
         help: [
             c"Set every option on this page back to\r\nits default.",
             c"Remet chaque option de cette page à sa\r\nvaleur par défaut.",
@@ -332,9 +372,21 @@ pub const PERCENT: &CStr = c"%";
 /// Duration's values 0.4 s..2.0 s: English, comma decimals (French, Spanish, German, Italian) and
 /// Chinese.
 pub static DURATION_TEXT: [[&CStr; 17]; 3] = [
-    [c"0.4 s", c"0.5 s", c"0.6 s", c"0.7 s", c"0.8 s", c"0.9 s", c"1.0 s", c"1.1 s", c"1.2 s", c"1.3 s", c"1.4 s", c"1.5 s", c"1.6 s", c"1.7 s", c"1.8 s", c"1.9 s", c"2.0 s"],
-    [c"0,4 s", c"0,5 s", c"0,6 s", c"0,7 s", c"0,8 s", c"0,9 s", c"1,0 s", c"1,1 s", c"1,2 s", c"1,3 s", c"1,4 s", c"1,5 s", c"1,6 s", c"1,7 s", c"1,8 s", c"1,9 s", c"2,0 s"],
-    [c"0.4秒", c"0.5秒", c"0.6秒", c"0.7秒", c"0.8秒", c"0.9秒", c"1.0秒", c"1.1秒", c"1.2秒", c"1.3秒", c"1.4秒", c"1.5秒", c"1.6秒", c"1.7秒", c"1.8秒", c"1.9秒", c"2.0秒"],
+    [
+        c"0.4 s", c"0.5 s", c"0.6 s", c"0.7 s", c"0.8 s", c"0.9 s",
+        c"1.0 s", c"1.1 s", c"1.2 s", c"1.3 s", c"1.4 s", c"1.5 s",
+        c"1.6 s", c"1.7 s", c"1.8 s", c"1.9 s", c"2.0 s",
+    ],
+    [
+        c"0,4 s", c"0,5 s", c"0,6 s", c"0,7 s", c"0,8 s", c"0,9 s",
+        c"1,0 s", c"1,1 s", c"1,2 s", c"1,3 s", c"1,4 s", c"1,5 s",
+        c"1,6 s", c"1,7 s", c"1,8 s", c"1,9 s", c"2,0 s",
+    ],
+    [
+        c"0.4秒", c"0.5秒", c"0.6秒", c"0.7秒", c"0.8秒", c"0.9秒",
+        c"1.0秒", c"1.1秒", c"1.2秒", c"1.3秒", c"1.4秒", c"1.5秒",
+        c"1.6秒", c"1.7秒", c"1.8秒", c"1.9秒", c"2.0秒",
+    ],
 ];
 pub fn duration_text(language: usize, value: u32) -> Option<&'static CStr> {
     let form = match language {
@@ -385,11 +437,16 @@ pub static HELP_TEXT: [[&[&CStr]; LANGUAGES]; TOPICS] = [
         ],
     ],
     [
-        &[c"Wilds: outlined digits, and a glowing\r\nstar on critical hits.\r\nRise: a slanted slash on critical hits,\r\nand larger weak-point numbers.\r\nClassic: straight critical markers."],
-        &[c"Wilds : chiffres détourés et étoile\r\nlumineuse sur les critiques.\r\nRise : entaille oblique sur les\r\ncritiques, points faibles plus grands.\r\nClassic : marques droites."],
-        &[c"Wilds: números con contorno y una\r\nestrella brillante en los críticos.\r\nRise: un tajo oblicuo en los críticos y\r\nnúmeros más grandes en puntos débiles.\r\nClassic: marcas rectas en críticos."],
-        &[c"Wilds: umrandete Ziffern und ein\r\nleuchtender Stern bei Kritischen.\r\nRise: schräger Schnitt bei Kritischen,\r\ngrößere Zahlen am Schwachpunkt.\r\nClassic: gerade Markierungen."],
-        &[c"Wilds: cifre bordate e una stella\r\nluminosa sui critici.\r\nRise: un taglio obliquo sui critici e\r\nnumeri più grandi sui punti deboli.\r\nClassic: segni dritti sui critici."],
+        &[
+            c"Wilds: outlined digits, and a glowing\r\nstar on critical hits.\r\nRise: a slanted slash on critical hits,\r\nand larger weak-point numbers.\r\nClassic: straight critical markers."],
+        &[
+            c"Wilds : chiffres détourés et étoile\r\nlumineuse sur les critiques.\r\nRise : entaille oblique sur les\r\ncritiques, points faibles plus grands.\r\nClassic : marques droites."],
+        &[
+            c"Wilds: números con contorno y una\r\nestrella brillante en los críticos.\r\nRise: un tajo oblicuo en los críticos y\r\nnúmeros más grandes en puntos débiles.\r\nClassic: marcas rectas en críticos."],
+        &[
+            c"Wilds: umrandete Ziffern und ein\r\nleuchtender Stern bei Kritischen.\r\nRise: schräger Schnitt bei Kritischen,\r\ngrößere Zahlen am Schwachpunkt.\r\nClassic: gerade Markierungen."],
+        &[
+            c"Wilds: cifre bordate e una stella\r\nluminosa sui critici.\r\nRise: un taglio obliquo sui critici e\r\nnumeri più grandi sui punti deboli.\r\nClassic: segni dritti sui critici."],
         &[c"Wilds：有外框的數字，\r\n會心時顯示發光的星形。\r\nRise：會心時顯示斜向斬痕，\r\n命中弱點的數字較大。\r\nClassic：會心時顯示直線標記。"],
         &[c"Wilds：有外框的数字，\r\n会心时显示发光的星形。\r\nRise：会心时显示斜向斩痕，\r\n命中弱点的数字较大。\r\nClassic：会心时显示直线标记。"],
     ],
@@ -404,7 +461,8 @@ pub static HELP_TEXT: [[&[&CStr]; LANGUAGES]; TOPICS] = [
     ],
     [
         &[c"How long each number stays on screen,\r\nfrom 0.4 to 2.0 seconds. Each number\r\nfades out at the end."],
-        &[c"Durée d'affichage de chaque chiffre,\r\nde 0,4 à 2,0 secondes. Chaque chiffre\r\ndisparaît en fondu à la fin."],
+        &[
+            c"Durée d'affichage de chaque chiffre,\r\nde 0,4 à 2,0 secondes. Chaque chiffre\r\ndisparaît en fondu à la fin."],
         &[c"Cuánto tiempo se ve cada número, de\r\n0,4 a 2,0 segundos. Cada número se\r\ndesvanece al final."],
         &[c"Wie lange jede Zahl zu sehen ist, von\r\n0,4 bis 2,0 Sekunden. Am Ende blendet\r\nsie aus."],
         &[c"Quanto resta a schermo ogni numero, da\r\n0,4 a 2,0 secondi. Alla fine ogni\r\nnumero sfuma."],
@@ -412,11 +470,16 @@ pub static HELP_TEXT: [[&[&CStr]; LANGUAGES]; TOPICS] = [
         &[c"每个数字在画面上停留的时间，\r\n范围为0.4至2.0秒。\r\n数字会在最后淡出。"],
     ],
     [
-        &[c"When numbers would overlap, later ones\r\nmove to a free spot nearby. Spread sets\r\nhow far they may move: 0% stacks them on\r\nthe hit, 200% spreads them widely. The\r\ndefault is 80%."],
-        &[c"Si des chiffres se chevauchent, les\r\nsuivants vont à une place libre proche.\r\nL'écartement règle la distance : 0 %\r\nles empile, 200 % les disperse.\r\nPar défaut : 80 %."],
-        &[c"Si los números se superponen, los\r\nsiguientes van a un hueco cercano. La\r\nseparación fija cuánto: 0 % los apila,\r\n200 % los dispersa mucho.\r\nPor defecto: 80 %."],
-        &[c"Überlagern sich Zahlen, weichen spätere\r\nan eine freie Stelle in der Nähe aus.\r\nAbstand legt fest, wie weit: 0 % stapelt\r\nsie, 200 % verteilt sie weit.\r\nStandard: 80 %."],
-        &[c"Se i numeri si sovrappongono, i\r\nsuccessivi vanno in un posto libero\r\nvicino. La distanza dice quanto: 0% li\r\nimpila, 200% li sparge molto.\r\nPredefinito: 80%."],
+        &[
+            c"When numbers would overlap, later ones\r\nmove to a free spot nearby. Spread sets\r\nhow far they may move: 0% stacks them on\r\nthe hit, 200% spreads them widely. The\r\ndefault is 80%."],
+        &[
+            c"Si des chiffres se chevauchent, les\r\nsuivants vont à une place libre proche.\r\nL'écartement règle la distance : 0 %\r\nles empile, 200 % les disperse.\r\nPar défaut : 80 %."],
+        &[
+            c"Si los números se superponen, los\r\nsiguientes van a un hueco cercano. La\r\nseparación fija cuánto: 0 % los apila,\r\n200 % los dispersa mucho.\r\nPor defecto: 80 %."],
+        &[
+            c"Überlagern sich Zahlen, weichen spätere\r\nan eine freie Stelle in der Nähe aus.\r\nAbstand legt fest, wie weit: 0 % stapelt\r\nsie, 200 % verteilt sie weit.\r\nStandard: 80 %."],
+        &[
+            c"Se i numeri si sovrappongono, i\r\nsuccessivi vanno in un posto libero\r\nvicino. La distanza dice quanto: 0% li\r\nimpila, 200% li sparge molto.\r\nPredefinito: 80%."],
         &[c"數字重疊時，後出現的數字\r\n會移到附近的空位。\r\n分散決定移動的距離：\r\n0%疊在命中處，200%分得最開。\r\n預設值為80%。"],
         &[c"数字重叠时，后出现的数字\r\n会移到附近的空位。\r\n分散决定移动的距离：\r\n0%叠在命中处，200%分得最开。\r\n默认值为80%。"],
     ],
@@ -451,11 +514,16 @@ pub static HELP_TEXT: [[&[&CStr]; LANGUAGES]; TOPICS] = [
         ],
     ],
     [
-        &[c"Off: the left spot shows weak-point hits\r\nwith positive affinity, the middle\r\nnormal hits with negative affinity, the\r\nright bounced hits. On: any type at any\r\nspot. This option is not saved."],
-        &[c"Désactivé : à gauche, point faible et\r\naffinité positive ; au milieu, coup\r\nnormal et affinité négative ; à droite,\r\ncoup dévié. Activé : tout type partout.\r\nCette option n'est pas enregistrée."],
-        &[c"No: izquierda, punto débil con afinidad\r\npositiva; centro, golpe normal con\r\nafinidad negativa; derecha, rebote.\r\nSí: cualquier tipo en cualquier punto.\r\nEsta opción no se guarda."],
-        &[c"Aus: links Schwachpunkt mit positiver\r\nAffinität, Mitte normaler Treffer mit\r\nnegativer Affinität, rechts abgeprallt.\r\nAn: jede Art an jeder Stelle.\r\nDiese Option wird nicht gespeichert."],
-        &[c"No: a sinistra punto debole con\r\naffinità positiva, al centro colpo\r\nnormale con affinità negativa, a destra\r\nrimbalzo. Sì: ogni tipo ovunque.\r\nQuesta opzione non viene salvata."],
+        &[
+            c"Off: the left spot shows weak-point hits\r\nwith positive affinity, the middle\r\nnormal hits with negative affinity, the\r\nright bounced hits. On: any type at any\r\nspot. This option is not saved."],
+        &[
+            c"Désactivé : à gauche, point faible et\r\naffinité positive ; au milieu, coup\r\nnormal et affinité négative ; à droite,\r\ncoup dévié. Activé : tout type partout.\r\nCette option n'est pas enregistrée."],
+        &[
+            c"No: izquierda, punto débil con afinidad\r\npositiva; centro, golpe normal con\r\nafinidad negativa; derecha, rebote.\r\nSí: cualquier tipo en cualquier punto.\r\nEsta opción no se guarda."],
+        &[
+            c"Aus: links Schwachpunkt mit positiver\r\nAffinität, Mitte normaler Treffer mit\r\nnegativer Affinität, rechts abgeprallt.\r\nAn: jede Art an jeder Stelle.\r\nDiese Option wird nicht gespeichert."],
+        &[
+            c"No: a sinistra punto debole con\r\naffinità positiva, al centro colpo\r\nnormale con affinità negativa, a destra\r\nrimbalzo. Sì: ogni tipo ovunque.\r\nQuesta opzione non viene salvata."],
         &[c"不使用：左為命中弱點且正會心，\r\n中為一般攻擊且負會心，\r\n右為被彈開的攻擊。\r\n使用：任何位置都可能是任何類型。\r\n此選項不會儲存。"],
         &[c"不使用：左为命中弱点且正会心，\r\n中为一般攻击且负会心，\r\n右为被弹开的攻击。\r\n使用：任何位置都可能是任何类型。\r\n此选项不会保存。"],
     ],

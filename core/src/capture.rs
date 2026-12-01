@@ -195,7 +195,7 @@ fn stage_shell(memory: &impl Memory, shell: u32) -> Owner {
 // Copy alone does not guarantee that arbitrary byte patterns are valid for T;
 // adding a caller with a bool, enum or reference would violate its contract.
 fn copy_value<T: Copy>(memory: &impl Memory, address: u32, out: &mut T) -> bool {
-    // SAFETY: every caller supplies a fully initialized numeric-only POD value. The memory adapter checks the source span.
+    // SAFETY: every caller passes a fully initialized numeric-only POD; the memory adapter checks the source span.
     let bytes = unsafe {
         core::slice::from_raw_parts_mut((out as *mut T).cast::<u8>(), core::mem::size_of::<T>())
     };
