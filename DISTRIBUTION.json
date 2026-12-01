@@ -63,11 +63,11 @@
   },
   "target": "MHGU Nintendo Switch 1.4.0; upstream Forge 1.5.1; Eden/Ryujinx.",
   "limitations": [
-    "r48 ran on MHGURecomp with Purple-lib r20; Eden, Ryubing and Switch hardware were not run with r47 or r48",
+    "r49 has not been run; r48 ran on MHGURecomp with Purple-lib r20, and Eden, Ryubing and Switch hardware were not run with r47, r48 or r49",
     "In the village the preview stays flat on screen: uVillageCamera samples lagged the view (r46)",
     "Mod Options and help text other than English is agent-translated and not reviewed by native speakers",
     "Ryubing: r38 and earlier stop the game with an undefined QADD/QSUB once monster HP bookkeeping runs; r39 ran there, unitemized",
-    "on MHGURecomp the Wilds text outline is missing, confirmed by the user: \"damage number recomp note is true, i played it\"; the mod's ini there has style = wilds, so the Rise effect rests on the source",
+    "on MHGURecomp, whole-pixel outlines and unstretched Rise digits rest on source and host tests; whether they remove the reported crash is not known, because its cause (a game virtual call through slot 0x1c at main+0x3dab8c) is not tied to the mod",
     "r38 ran on Eden master-07677aa500-master with a player report for damage numbers; loading beside a foreign hook on the same entry has not been exercised and rests on Forge's hook.c and host fixtures",
     "r36 has not been run. Kinsect, poison, blast and mount detection come from static research of MHGU 1.4.0 code without a gameplay trace.",
     "The mount number is taken from the fixed HP subtraction in ride state 0xd; identifying it as the mount finisher is an inference from the surrounding ride code.",

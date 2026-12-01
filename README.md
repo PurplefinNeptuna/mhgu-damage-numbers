@@ -150,8 +150,8 @@ Put the packaged files back and restart the game to get the full styling.
 
 It can load alongside plugins that hook most of the same game functions.
 
-On MHGURecomp the mod can't adjust its drawn text, so Wilds numbers lose their text outline and Rise numbers
-lose their outline and wider digits. Classic numbers are unaffected.
+On MHGURecomp, Wilds outlines can look a little thicker than on Switch or other
+emulators, and Rise digits are a little narrower.
 
 ## Credits
 

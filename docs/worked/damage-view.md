@@ -29,9 +29,9 @@ hardcoded 720p/1080p multiplier is used.
 
 On MHGURecomp, ImGui draws on a host surface scaled over the whole window, and
 +0xb8/+0xbc holds the internal render size, so `platform::visible_size` returns
-Forge's display size there. It recognises Recomp by the guest DrawList mirror:
-`CmdBuffer` always holds a command after NewFrame, but its `Data` has no guest
-address and reads 0 (see the `VtxBuffer` note under [Hook sites](damage-capture.md#hook-sites)).
+Forge's display size there. It recognizes Recomp by the guest DrawList mirror
+(`render::host_lists`): `CmdBuffer` always holds a command after NewFrame, but its
+`Data` has no guest address and reads 0 (see the `VtxBuffer` note under [Hook sites](damage-capture.md#hook-sites)).
 
 An unavailable/invalid crop retains the previous Forge bounds to keep damage
 visible and emits one lifetime-deduplicated warning once a player exists. That

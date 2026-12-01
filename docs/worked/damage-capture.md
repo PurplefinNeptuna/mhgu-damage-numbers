@@ -74,7 +74,9 @@ changes no capture.
 MHGU DPS Meter v1.3.1 chains onto an already patched site after the first update, so it lies over this mod's branch rather than meeting the load check.
 On Eden it logged `main+0x00170968 already patched (0xE51FF004); chaining`, the first word being this mod's branch, so it stacks on these hooks.
 
-On MHGURecomp, `DrawList` is a guest mirror of a host object, and `VtxBuffer.Data` (guest +32, `MF_DATA` in its `forge_imgui_thunks.inc`) points at host memory with no guest address, so it reads 0 while `Size` is real. The vertex edits in `Renderer::number` then land on the null page (`null page` warnings at +0x475C..+0x490C) instead of the vertices. Wilds outline copies stay under the fill, which the user confirmed in play, Rise loses its outline and width stretch by the same reading, and Classic is unaffected because it passes offsets to the text call. Not fixed. Writing through `VtxBuffer.Data` works on Forge only.
+On MHGURecomp, `DrawList` is a guest mirror of a host object, and `VtxBuffer.Data` (guest +32, `MF_DATA` in its `forge_imgui_thunks.inc`) points at host memory with no guest address, so it reads 0 while `Size` is real. Recomp backs the null page with memory instead of faulting. A write through `Data` therefore lands at guest addresses near 0 and logs a `null page` warning.
+
+`render::host_lists` recognizes these lists once per frame, with the `CmdBuffer` test from [Visible crop](damage-view.md#visible-crop). `Renderer::number` then edits no vertex. Each Wilds or Rise outline copy is drawn at its offset, rounded to a whole pixel and at least 1. ImGui truncates every text origin (`ImFont::RenderText`), so a fractional offset there would flip between 0 and 1 px as the number moves. Rise digits keep their font width. On Forge the copies are drawn at the origin and shifted by the fractional stroke after the text call, as before. Classic passes its offsets to the text call on every host.
 
 A twelfth signature window checks the crop call and applied-field stores (below)
 before any hook is installed.

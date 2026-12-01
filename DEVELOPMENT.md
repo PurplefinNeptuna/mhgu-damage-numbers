@@ -1,12 +1,13 @@
 # Damage Numbers: development and research
 
-**Current state.** r48 PUBLISHED (2026-11-24) as the GitHub release `r48`, release at `build/damage-numbers/releases/r48/`. It removes Show other damage, adds Spread, and puts the settings on a Purple-lib Mod Options page with help in seven languages and a live preview, anchored in the world in quests and flat on screen in the village. r48 is r47 without the preview's diagnostic log; the user ran it on MHGURecomp with Purple-lib r20, so it is the last gameplay-accepted build. Eden, Ryubing and Switch hardware were not run with r47 or r48. DISTRIBUTION.json is authoritative for status and hashes; EVIDENCE.json holds every version's runs.
+**Current state.** r49 DEVELOPMENT, built and passing host and ARM tests, not run. On MHGURecomp it no longer writes outline or Rise-stretch vertices through the draw-list mirror's null `Data`, which landed at guest addresses near 0; a Steam Deck player reported those warnings with a crash. There, outlines are whole-pixel text copies and Rise digits keep their font width. Forge output is unchanged: the 24 renderer scenes still match r2 pixel for pixel. r49 also brings every source line to the line rule. r48 (PUBLISHED 2026-11-24, GitHub release `r48`, archived in `backups/accepted/damage-numbers/r48-before-r49/`) ran on MHGURecomp with Purple-lib r20, so it is the last gameplay-accepted build. DISTRIBUTION.json is authoritative for status and hashes; EVIDENCE.json holds every version's runs.
 
 What the current build does at its compatibility edges:
 
 - It zeroes the projection's m[8]/m[9] before projecting, where MHGURecomp's FSR writes its per-frame sub-pixel jitter (its `runtime/camera_jitter.c`: "zero as made").
 - When the picture's shape differs from Forge's display (gu-native draws the overlay over its whole window), the projection's shape places the picture, letterboxed or stretched, inside the display (see [Projection and centre fallback](docs/worked/damage-view.md#projection-and-centre-fallback)).
 - When ImGui draws on a host surface (MHGURecomp), the visible crop is ignored (see [Visible crop](docs/worked/damage-view.md#visible-crop)); otherwise a lowered render resolution draws numbers at about half size toward the top left.
+- When ImGui draws on a host surface (MHGURecomp), no vertex is edited: outline copies step by whole pixels and Rise digits keep their font width (see [Hook sites](docs/worked/damage-capture.md#hook-sites)).
 - No plugin code uses i32 saturating arithmetic, which emits QADD/QSUB that stop the game on Ryubing 1.3.3; `verify.py` rejects every saturating instruction Ryubing lacks.
 - Entry hooks accept another plugin's Forge hook on the same function (see [Hook sites](docs/worked/damage-capture.md#hook-sites)).
 - Hits outside a usable camera view stay hidden at their world position and appear if the camera turns to them before they expire.

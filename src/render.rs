@@ -358,7 +358,8 @@ impl Resources {
     // Requirements: current draw/font/texture context and valid digit buffer.
     // Draw outlines before fills, then the style's critical marker. All alpha
     // comes from the copied command, so rendering never reads native hit objects.
-    unsafe fn number(&self, draw: DrawList, n: &DrawNumber) {
+    // host: the draw list's vertices cannot be edited (`host_lists`).
+    unsafe fn number(&self, draw: DrawList, n: &DrawNumber, host: bool) {
         let font = self.selected_font(n.style);
         let pixels = self.font_pixels(n.pixels, n.style);
         // Model output is bounded ASCII. Borrow its terminated text once for the
@@ -370,7 +371,7 @@ impl Resources {
             return;
         };
         // SAFETY: draw list and font belong to this context. Only vertices emitted by this text
-        // call are edited, within VtxBuffer.Size.
+        // call are edited, within VtxBuffer.Size, and never when host is set.
         unsafe {
             let text = |x: f32, y: f32, color: u32| {
                 // Remember the first new vertex so Rise's width stretch touches only this
@@ -383,7 +384,8 @@ impl Resources {
                     color,
                     value,
                 );
-                if n.style == Style::Rise {
+                // With host lists, Rise digits keep their font width.
+                if n.style == Style::Rise && !host {
                     for i in first..(*draw.raw()).VtxBuffer.Size {
                         let vertex = &mut *(*draw.raw()).VtxBuffer.Data.add(i as usize);
                         vertex.pos.x =
@@ -438,9 +440,15 @@ impl Resources {
                 if n.style == Style::Rise { 0 } else { 0x17130f },
                 n.opacity * if n.style == Style::Rise { 1.0 } else { 0.9 },
             );
+            // ImGui truncates each text origin to a whole pixel. A fractional offset passed as
+            // the origin would flip between 0 and 1 px as a number moves, so host lists step
+            // by whole pixels.
+            let whole = ((stroke + 0.5) as u32).max(1) as f32;
             for x in -1..=1 {
                 for y in -1..=1 {
-                    if x != 0 || y != 0 {
+                    if (x != 0 || y != 0) && host {
+                        text(x as f32 * whole, y as f32 * whole, edge);
+                    } else if x != 0 || y != 0 {
                         let first = (*draw.raw()).VtxBuffer.Size;
                         // Emit at the normal origin, apply Rise stretch there, then shift these
                         // new vertices by the outline offset. Shifting first would stretch stroke
@@ -538,12 +546,23 @@ impl Resources {
             for number in numbers {
                 self.effect(draw, number);
             }
+            // After push_clip_rect, so CmdBuffer holds a command.
+            let host = host_lists(draw);
             for number in numbers {
-                self.number(draw, number);
+                self.number(draw, number, host);
             }
             draw.pop_clip_rect();
         }
     }
+}
+/// True when ImGui's draw lists live in host memory (MHGURecomp). The plugin's DrawList
+/// is then a mirror whose vector Data has no guest address, so a write through Data
+/// lands at address 0. CmdBuffer always holds a command after NewFrame, yet its Data
+/// reads null. On Forge, Capacity > 0 means Data is set.
+pub fn host_lists(draw: DrawList) -> bool {
+    // SAFETY: called inside an ImGui frame with a live draw list; only two words are read.
+    let list = unsafe { &*draw.raw() };
+    list.CmdBuffer.Capacity > 0 && list.CmdBuffer.Data.is_null()
 }
 // Called by ImGui while the context and registered texture still exist.
 // The resource owner discards these raw pointers on the next initialization;
