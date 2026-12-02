@@ -11,7 +11,7 @@
   "version": "r51",
   "package_name": "damage-numbers",
   "archive": "damage-numbers-r51.zip",
-  "runtime_test": "r51 is gameplay-accepted on MHGURecomp (\"okay its working\"), with the MHGU SDK off. See EVIDENCE.json.",
+  "runtime_test": "r51 is gameplay-accepted on MHGURecomp, also beside the MHGU SDK (\"its working\"). See EVIDENCE.json.",
   "gamebanana": {
     "ai_code": {
       "used": true,
