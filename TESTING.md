@@ -1,9 +1,8 @@
 # Damage Numbers r51: testing
 
-r50 is r49 with its source files split by topic and a `manifest.json` for mod managers; nothing a
-player sees should change. A short run confirms it: r49 changed how Wilds and Rise outlines are
-drawn on MHGURecomp, where each outline copy sits at a whole-pixel offset and Rise digits keep
-their font width.
+r51 checks less at start: only the build ID and the 8 bytes each hook replaces, so a plugin that
+changes code near one of its hook sites no longer turns it off. Nothing a player sees should change.
+A short run with the Frontier Style weapon mods (`0-mhgu-sdk` loading first) confirms it.
 
 ## Steps
 

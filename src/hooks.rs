@@ -90,14 +90,28 @@ fn relocatable(op: u32) -> bool {
     }
     false
 }
-// A window as it may legitimately be found: the original bytes, or the original bytes with another
-// plugin's Forge entry hook over the first eight. Forge moves that position-independent pair into the
-// next trampoline as it stands, so the call still reaches the game's function. Hooks 5 and 10 sit
-// inside a function and depend on the exact words they displace; every other hook runs at an entry
-// and only observes around the original, and supporting windows are only compared.
-pub(crate) fn window_matches(index: usize, actual: &[u8; 64], expected: &[u8; 64]) -> bool {
+/// The window holding the build ID note, after the hook sites.
+const BUILD_NOTE: usize = COUNT;
+/// What start-up compares of a window: a hook site's 8 bytes its hook replaces, the build ID note in full,
+/// and nothing of the supporting windows, which `scripts/verify.py` checks against the pinned NSO.
+pub(crate) fn compared(index: usize) -> usize {
+    if index < COUNT {
+        8
+    } else if index == BUILD_NOTE {
+        64
+    } else {
+        0
+    }
+}
+// A hook site as it may legitimately be found: the original bytes, or another plugin's Forge entry
+// hook over them. Forge moves that position-independent pair into the next trampoline as it stands,
+// so the call still reaches the game's function. Hooks 5 and 10 sit inside a function and depend on
+// the exact words they displace; every other hook runs at an entry and only observes around the
+// original.
+pub(crate) fn window_matches(index: usize, actual: &[u8], expected: &[u8]) -> bool {
     actual == expected
-        || (index != 5
+        || (index < COUNT
+            && index != 5
             && index != 10
             && actual[..4] == 0xe51ff004u32.to_le_bytes()
             && actual[8..] == expected[8..])
@@ -186,9 +200,12 @@ impl Installed {
             return Err("unsupported program");
         }
         let memory = NativeMemory;
-        // Compare every window before touching any target. Supporting windows
-        // check the expected MHGU build, ownership code and applied crop layout.
+        // Compare the hook sites and the build ID before touching any target.
         for (index, &(offset, bytes)) in SIGNATURES.iter().enumerate() {
+            let length = compared(index);
+            if length == 0 {
+                continue;
+            }
             let Some(address) = base
                 .checked_add(offset)
                 .filter(|a| a.checked_add(63).is_some())
@@ -196,7 +213,8 @@ impl Installed {
                 return Err("invalid signature address");
             };
             let mut actual = [0; 64];
-            if !memory.copy(address, &mut actual) || !window_matches(index, &actual, &bytes) {
+            let read = memory.copy(address, &mut actual[..length]);
+            if !read || !window_matches(index, &actual[..length], &bytes[..length]) {
                 return Err("MHGU 1.4.0 signature mismatch");
             }
         }

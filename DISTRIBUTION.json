@@ -130,7 +130,7 @@
     "manual": [
       "mods/damage-numbers/EVIDENCE.json"
     ],
-    "static_summary": "r51: not built yet.",
+    "static_summary": "r51: start-up compares only the build ID and the hook sites' 8 bytes; the host tests, the hook harness (a new test: changes past a hook site's 8 bytes and in supporting windows are accepted) and verify with all 15 windows pass; packaged as a DEVELOPMENT candidate. Not run.",
     "manual_summary": "The user ran r48 on MHGURecomp with Purple-lib r20 (\"its ran\"): recomplog.txt logs \"[damage-numbers] r48 loaded: 11 Forge hooks\", \"settings and help added to Purple-lib\" and \"settings saved\", and the installed NRO matches the release (b352c016). r47 ran there before (\"okay, it working at least\")."
   },
   "support": {

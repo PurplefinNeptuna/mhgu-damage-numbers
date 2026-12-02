@@ -26,7 +26,7 @@ The vendored Hook binding matches Forge's native ARM32 declaration: 24 bytes, wi
 
 ## Hook and asset lifetimes
 
-`src/hooks.rs` checks the complete signature windows, instruction relocation whitelist, alignment, bounds and reserved/overlapping redirects before calling Forge. Disabled upstream Patch objects snapshot all originals. Forge creates the eleven ordinary hooks in its shared pool; the installer checks each returned ARM trampoline's displaced words, return jump and executable mapping before publishing its continuation. Capture activates only after every branch and synchronization passes.
+At start `src/hooks.rs` compares only the 8 bytes each hook replaces and the build ID note (`hooks::compared`); entry hooks also accept another plugin's Forge pair there, while the interior taps 5 and 10 must match exactly. `scripts/verify.py` compares all fifteen 64-byte windows against the pinned NSO. It also checks the instruction relocation whitelist, alignment, bounds and reserved/overlapping redirects before calling Forge. Disabled upstream Patch objects snapshot all originals. Forge creates the eleven ordinary hooks in its shared pool; the installer checks each returned ARM trampoline's displaced words, return jump and executable mapping before publishing its continuation. Capture activates only after every branch and synchronization passes.
 
 Rollback checks each current word against the saved original and this plugin's branch. A pair containing foreign bytes is left untouched. For owned or partially published pairs, the Patch enable/disable operations restore the snapshot, followed by cache synchronization and readback. Snapshots remain disabled outside that restoration, so their destruction cannot overwrite foreign modifications. Valid continuations are retained even after a later failure, and incomplete rollback requires restart. There is no live installation, uninstall or trampoline release. The Forge pool owns all trampoline memory until process exit; retaining returned Hook structs is unnecessary.
 
@@ -78,8 +78,8 @@ On MHGURecomp, `DrawList` is a guest mirror of a host object, and `VtxBuffer.Dat
 
 `render::host_lists` recognizes these lists once per frame, with the `CmdBuffer` test from [Visible crop](damage-view.md#visible-crop). `Renderer::number` then edits no vertex. Each Wilds or Rise outline copy is drawn at its offset, rounded to a whole pixel and at least 1. ImGui truncates every text origin (`ImFont::RenderText`), so a fractional offset there would flip between 0 and 1 px as the number moves. Rise digits keep their font width. On Forge the copies are drawn at the origin and shifted by the fractional stroke after the text call, as before. Classic passes its offsets to the text call on every host.
 
-A twelfth signature window checks the crop call and applied-field stores (below)
-before any hook is installed.
+A supporting window holds the crop call and applied-field stores (below); `verify.py` checks it
+against the pinned NSO, and start-up does not compare it.
 
 ## What capture publishes
 

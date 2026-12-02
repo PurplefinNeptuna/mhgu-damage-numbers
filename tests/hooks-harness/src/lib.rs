@@ -350,7 +350,8 @@ fn preflight_rejects_bad_addresses_overlaps_and_reserved_sites() {
 #[test]
 fn signature_and_program_rejection_never_call_forge() {
     let _guard = SERIAL.lock().unwrap();
-    for window in 0..signatures::SIGNATURES.len() {
+    // Start-up compares the hook sites and the build ID note; a change there refuses before Forge runs.
+    for window in (0..signatures::SIGNATURES.len()).filter(|&w| hooks::compared(w) != 0) {
         reset(None, None);
         let address = mem::text_addr() + signatures::SIGNATURES[window].0;
         write(&mut NATIVE.lock().unwrap(), address, &[0xff]);
@@ -362,6 +363,23 @@ fn signature_and_program_rejection_never_call_forge() {
     NATIVE.lock().unwrap().wrong_program = true;
     assert!(hooks::Installed::install().is_err());
     assert_eq!(NATIVE.lock().unwrap().calls, 0);
+}
+#[test]
+fn start_up_compares_only_the_hook_sites_and_the_build_id() {
+    let _guard = SERIAL.lock().unwrap();
+    assert_eq!(hooks::compared(hooks::COUNT), 64, "the build ID note in full");
+    for window in 0..signatures::SIGNATURES.len() {
+        reset(None, None);
+        let address = mem::text_addr() + signatures::SIGNATURES[window].0;
+        // Another plugin changing code past a hook site's 8 bytes, or anywhere in a supporting window.
+        let skip = hooks::compared(window).min(8);
+        if window == hooks::COUNT {
+            continue;
+        }
+        write(&mut NATIVE.lock().unwrap(), address + skip as u32, &[0xff; 4]);
+        let installed = hooks::Installed::install().unwrap_or_else(|e| panic!("window {window}: {e}"));
+        core::mem::forget(installed);
+    }
 }
 #[test]
 fn partial_publication_and_invalid_continuations_restore_all_sites() {
