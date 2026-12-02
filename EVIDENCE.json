@@ -2720,5 +2720,18 @@
     ],
     "note": "No damage_numbers.nro null-page or unmapped-page line.",
     "accepted": "Gameplay-accepted on MHGURecomp; not released, r51 follows with minimal start-up checks."
+  },
+  "recomp_r51_2026_12_02": {
+    "emulator": "MHGURecomp Linux",
+    "nro_sha256": "9b763bf93209abf368c8b2723d572045bfd905c13eaa654a00d3609e6f632213",
+    "user_report": "okay its working",
+    "recomp_log": "/mnt/storage2/Programs/MHGURecomp/recomplog.txt",
+    "recomp_lines": [
+      "[forge] [INFO] [damage-numbers] r51 loaded: 11 Forge hooks",
+      "[forge] [INFO] [damage-numbers] settings and help added to Purple-lib",
+      "[exit] code 0 (closed normally)"
+    ],
+    "note": "0-mhgu-sdk and the Frontier Style weapon mods were off in this run (Modern Weapon Controls was on); no damage_numbers.nro null-page or unmapped-page line.",
+    "accepted": "Gameplay-accepted on MHGURecomp; not run beside the MHGU SDK."
   }
 }
