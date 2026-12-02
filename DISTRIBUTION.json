@@ -11,7 +11,7 @@
   "version": "r50",
   "package_name": "damage-numbers",
   "archive": "damage-numbers-r50-candidate.zip",
-  "runtime_test": "r50 has not run. See EVIDENCE.json.",
+  "runtime_test": "r50 is gameplay-accepted on MHGURecomp (\"its working\"). See EVIDENCE.json.",
   "gamebanana": {
     "ai_code": {
       "used": true,
