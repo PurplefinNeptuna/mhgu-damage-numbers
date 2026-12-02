@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "mod": "damage-numbers",
-  "status": "DEVELOPMENT",
+  "status": "PUBLISHED",
   "reason": "Start-up checks only the build ID and the hook sites' 8 bytes",
   "publication": {
-    "published": false,
-    "url": null,
-    "date": null
+    "published": true,
+    "url": "https://github.com/PurplefinNeptuna/mhgu-damage-numbers/releases/tag/r51",
+    "date": "2026-12-02"
   },
   "version": "r51",
   "package_name": "damage-numbers",
-  "archive": "damage-numbers-r51-candidate.zip",
+  "archive": "damage-numbers-r51.zip",
   "runtime_test": "r51 is gameplay-accepted on MHGURecomp (\"okay its working\"), with the MHGU SDK off. See EVIDENCE.json.",
   "gamebanana": {
     "ai_code": {
@@ -104,23 +104,23 @@
   "payloads": {
     "romfs/nativeNX/plugins/damage_numbers.nro": {
       "source": "build/damage-numbers/candidates/r51/package/romfs/nativeNX/plugins/damage_numbers.nro",
-      "sha256": ""
+      "sha256": "9b763bf93209abf368c8b2723d572045bfd905c13eaa654a00d3609e6f632213"
     },
     "romfs/nativeNX/plugins/damage-numbers/OpenSans.ttf": {
       "source": "build/damage-numbers/candidates/r51/package/romfs/nativeNX/plugins/damage-numbers/OpenSans.ttf",
-      "sha256": ""
+      "sha256": "10b26270e158e51b7f26327aff359a7f7170ccc5904c1c82523bf5e372d5f117"
     },
     "romfs/nativeNX/plugins/damage-numbers/rise-slash.rgba": {
       "source": "build/damage-numbers/candidates/r51/package/romfs/nativeNX/plugins/damage-numbers/rise-slash.rgba",
-      "sha256": ""
+      "sha256": "d4724a2caff4c13e91a541f0e7d203c74e05c40dedd6f78c55426ccd3396230e"
     },
     "romfs/nativeNX/plugins/damage-numbers/wilds-effects.rgba": {
       "source": "build/damage-numbers/candidates/r51/package/romfs/nativeNX/plugins/damage-numbers/wilds-effects.rgba",
-      "sha256": ""
+      "sha256": "fe15190c98259443a01add264777b2b4bee994bbd58f9c8f5f12338abb399f2b"
     },
     "manifest.json": {
       "source": "build/damage-numbers/candidates/r51/package/manifest.json",
-      "sha256": ""
+      "sha256": "d079a0f0e95a8dbba8b07274981ceb22f8405b1ee9ca459bcf9d9d7817e18910"
     }
   },
   "evidence": {
@@ -137,7 +137,9 @@
     "DEVELOPMENT.md": "mods/damage-numbers/DEVELOPMENT.md",
     "EVIDENCE.json": "mods/damage-numbers/EVIDENCE.json"
   },
-  "candidate": "build/damage-numbers/candidates/r51/delivery",
-  "candidate_builder": "scripts/build.py",
-  "archives": {}
+  "archives": {},
+  "approval": {
+    "date": "2026-12-02",
+    "basis": "r51 gameplay-accepted on MHGURecomp (2026-12-02), installed NRO hash 9b763bf9 damage-numbers/romfs/nativeNX/plugins/damage_numbers.nro; published on the user's request"
+  }
 }
