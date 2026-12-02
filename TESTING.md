@@ -21,7 +21,7 @@ MHGURecomp's `recomplog.txt` shows these lines. The last one is Recomp's own war
 
 | Line | Meaning |
 | --- | --- |
-| `[damage-numbers] r49 loaded: 11 Forge hooks` | Started with every hook installed |
+| `[damage-numbers] r50 loaded: 11 Forge hooks` | Started with every hook installed |
 | `[damage-numbers] settings and help added to Purple-lib` | Purple-lib took the page and its seven topics |
 | `[damage-numbers] settings saved` | The INI was written (Save settings, closing the page after a saved row changed, or Restore defaults on the page) |
 | `[damage-numbers] Save failed: ...` | The INI could not be written; the settings stay for this session |
