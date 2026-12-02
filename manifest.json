@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "id": "PurplefinNeptuna/damage-numbers",
-  "version": "0.50.0",
+  "version": "0.51.0",
   "name": "Damage Numbers",
   "authors": ["PurplefinNeptuna"],
   "description": "Shows damage numbers at each impact, with physical and elemental damage combined, in Wilds, Rise or Classic style.",

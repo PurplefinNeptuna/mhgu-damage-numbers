@@ -82,7 +82,7 @@ pub fn start() {
     let installed = if clock.is_some() {
         match Installed::install() {
             Ok(value) => {
-                log::info!("[damage-numbers] r50 loaded: {} Forge hooks", value.count());
+                log::info!("[damage-numbers] r51 loaded: {} Forge hooks", value.count());
                 Some(value)
             }
             Err(reason) => {

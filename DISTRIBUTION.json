@@ -2,16 +2,16 @@
   "schema_version": 1,
   "mod": "damage-numbers",
   "status": "DEVELOPMENT",
-  "reason": "Split source files over 600 lines; ship manifest.json",
+  "reason": "Start-up checks only the build ID and the hook sites' 8 bytes",
   "publication": {
     "published": false,
     "url": null,
     "date": null
   },
-  "version": "r50",
+  "version": "r51",
   "package_name": "damage-numbers",
-  "archive": "damage-numbers-r50-candidate.zip",
-  "runtime_test": "r50 is gameplay-accepted on MHGURecomp (\"its working\"). See EVIDENCE.json.",
+  "archive": "damage-numbers-r51-candidate.zip",
+  "runtime_test": "r51 has not run. See EVIDENCE.json.",
   "gamebanana": {
     "ai_code": {
       "used": true,
@@ -103,23 +103,23 @@
   ],
   "payloads": {
     "romfs/nativeNX/plugins/damage_numbers.nro": {
-      "source": "build/damage-numbers/candidates/r50/package/romfs/nativeNX/plugins/damage_numbers.nro",
+      "source": "build/damage-numbers/candidates/r51/package/romfs/nativeNX/plugins/damage_numbers.nro",
       "sha256": ""
     },
     "romfs/nativeNX/plugins/damage-numbers/OpenSans.ttf": {
-      "source": "build/damage-numbers/candidates/r50/package/romfs/nativeNX/plugins/damage-numbers/OpenSans.ttf",
+      "source": "build/damage-numbers/candidates/r51/package/romfs/nativeNX/plugins/damage-numbers/OpenSans.ttf",
       "sha256": ""
     },
     "romfs/nativeNX/plugins/damage-numbers/rise-slash.rgba": {
-      "source": "build/damage-numbers/candidates/r50/package/romfs/nativeNX/plugins/damage-numbers/rise-slash.rgba",
+      "source": "build/damage-numbers/candidates/r51/package/romfs/nativeNX/plugins/damage-numbers/rise-slash.rgba",
       "sha256": ""
     },
     "romfs/nativeNX/plugins/damage-numbers/wilds-effects.rgba": {
-      "source": "build/damage-numbers/candidates/r50/package/romfs/nativeNX/plugins/damage-numbers/wilds-effects.rgba",
+      "source": "build/damage-numbers/candidates/r51/package/romfs/nativeNX/plugins/damage-numbers/wilds-effects.rgba",
       "sha256": ""
     },
     "manifest.json": {
-      "source": "build/damage-numbers/candidates/r50/package/manifest.json",
+      "source": "build/damage-numbers/candidates/r51/package/manifest.json",
       "sha256": ""
     }
   },
@@ -130,14 +130,14 @@
     "manual": [
       "mods/damage-numbers/EVIDENCE.json"
     ],
-    "static_summary": "r50: r49's behavior with core/src/capture.rs, core/src/presentation.rs and core/tests/behavior.rs split by topic and manifest.json in place of manifest.txt; the host tests (36 behavior tests in three files), the harnesses and verify pass; packaged as a DEVELOPMENT candidate. Not run.",
+    "static_summary": "r51: not built yet.",
     "manual_summary": "The user ran r48 on MHGURecomp with Purple-lib r20 (\"its ran\"): recomplog.txt logs \"[damage-numbers] r48 loaded: 11 Forge hooks\", \"settings and help added to Purple-lib\" and \"settings saved\", and the installed NRO matches the release (b352c016). r47 ran there before (\"okay, it working at least\")."
   },
   "support": {
     "DEVELOPMENT.md": "mods/damage-numbers/DEVELOPMENT.md",
     "EVIDENCE.json": "mods/damage-numbers/EVIDENCE.json"
   },
-  "candidate": "build/damage-numbers/candidates/r50/delivery",
+  "candidate": "build/damage-numbers/candidates/r51/delivery",
   "candidate_builder": "scripts/build.py",
   "archives": {}
 }
