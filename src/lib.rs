@@ -1,4 +1,4 @@
-//! Damage Numbers r49: on MHGURecomp's host-side ImGui, outlines step by whole pixels and Rise
+//! Damage Numbers: on MHGURecomp's host-side ImGui, outlines step by whole pixels and Rise
 //! digits keep their font width, so no vertex is written through the mirror's null Data. Also:
 //! Spread setting, FSR jitter ignored, a letterboxed or stretched picture is projected in its own
 //! shape, Recomp overlay ignores the render-resolution crop, out-of-view hits stay hidden until

@@ -1,8 +1,9 @@
-# Damage Numbers r49: testing
+# Damage Numbers r50: testing
 
-r49 changes only how Wilds and Rise outlines are drawn on MHGURecomp. There the mod used to
-write the outline's vertices at a null address. It now draws each outline copy at a whole-pixel
-offset, and Rise digits keep their font width. On Eden, Ryubing and Switch nothing changes.
+r50 is r49 with its source files split by topic and a `manifest.json` for mod managers; nothing a
+player sees should change. A short run confirms it: r49 changed how Wilds and Rise outlines are
+drawn on MHGURecomp, where each outline copy sits at a whole-pixel offset and Rise digits keep
+their font width.
 
 ## Steps
 

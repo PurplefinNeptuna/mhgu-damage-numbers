@@ -1,3 +1,0 @@
-mod_name="Damage Numbers"
-version="r48"
-author(s)="PurplefinNeptuna"

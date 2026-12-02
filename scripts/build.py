@@ -12,6 +12,9 @@ from html import escape
 from pathlib import Path
 from paths import MOD, ROOT, CONFIG, BUILD_ROOT, WORK_ROOT, CARGO_TARGET, PYTHON
 
+# The version being built, from the authoritative record.
+VERSION = json.loads((MOD / 'DISTRIBUTION.json').read_text())['version']
+
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -114,8 +117,8 @@ def build():
     hashes = asset_hashes()
     for name in hashes:
         shutil.copy2(MOD / 'assets' / name, assets / name)
-    # Mod managers read manifest.txt beside romfs/ for the name, version and authors.
-    shutil.copy2(MOD / 'manifest.txt', BUILD_ROOT / 'package/manifest.txt')
+    # Mod managers read manifest.json beside romfs/ (docs/DEVELOPMENT.md, Releases).
+    shutil.copy2(MOD / 'manifest.json', BUILD_ROOT / 'package/manifest.json')
     record('build.json', {'status': 'BUILT', 'nro_sha256': digest(plugins / 'damage_numbers.nro'),
                          'asset_sha256': hashes,
                          'forge_rs_revision': 'd1865b68e9b194eb3eacc8bd71bbf601a5fac63e', 'runtime_test': 'NOT RUN'})
@@ -167,7 +170,7 @@ def package():
         raise ValueError('Unexpected old candidate payload files; preserve them before repackaging')
     shutil.copytree(source, package_dir, dirs_exist_ok=True)
     guide = (MOD / 'README.md').read_bytes()
-    archive = dest / 'damage-numbers-r49-candidate.zip'
+    archive = dest / f'damage-numbers-{VERSION}-candidate.zip'
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zipped:
         zipped.writestr('README.md', guide)
         for name in sorted(payloads):
@@ -188,7 +191,7 @@ def package():
     evidence = {name: json.loads((BUILD_ROOT / (name + '.json')).read_text())
                 for name in ['tests', 'native-pool', 'parity', 'visual', 'gateways', 'viewport', 'verify']}
     (dest / 'VALIDATION.json').write_text(json.dumps(evidence, indent=2) + '\n')
-    manifest = {'mod': 'damage-numbers', 'version': 'r49', 'status': 'DEVELOPMENT', 'runtime_test': 'NOT RUN',
+    manifest = {'mod': 'damage-numbers', 'version': VERSION, 'status': 'DEVELOPMENT', 'runtime_test': 'NOT RUN',
                 'package_name': 'damage-numbers', 'payloads': payloads, 'archive_sha256': digest(archive)}
     (dest / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     (dest / 'SHA256SUMS').write_text(''.join(digest(path) + '  ' + str(path.relative_to(dest)) + '\n'

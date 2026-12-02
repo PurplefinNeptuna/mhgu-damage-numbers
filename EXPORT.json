@@ -54,7 +54,7 @@
     "licenses/UNICODE-3.0.txt",
     "link/exported.txt",
     "link/switch32.ld",
-    "manifest.txt",
+    "manifest.json",
     "mod.json",
     "patches/forge-rs-c-char.patch",
     "requirements-arm.txt",
